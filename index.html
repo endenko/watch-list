@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatchList — Theo dõi phim</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">🎬</span> <span>WatchList</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">📊 Dashboard</button>
+    <button class="tab" data-view="list">🎥 Danh sách</button>
+    <button class="tab" data-view="add">➕ Thêm phim</button>
+  </nav>
+
+  <main class="content">
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>🏆 Đỉnh bảng phim đã xem</h2></div>
+        <div id="topRatedList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📈 Tiến độ của bạn</h2></div>
+        <div class="progress-row">
+          <div class="bar-outer big"><div class="bar-inner" id="progressBar" style="width:0%"></div></div>
+          <span class="progress-label" id="progressLabel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- List -->
+    <section class="view" id="view-list">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="🔍 Tìm phim / thể loại / năm..." aria-label="Tìm phim">
+        <select id="statusFilter" aria-label="Lọc theo trạng thái">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="watching">🍿 Đang xem</option>
+          <option value="watched">✅ Đã xem</option>
+          <option value="want">🎯 Cần xem</option>
+          <option value="dropped">❌ Bỏ</option>
+        </select>
+        <select id="genreFilter" aria-label="Lọc theo thể loại"></select>
+        <select id="sortBy" aria-label="Sắp xếp">
+          <option value="default">🕒 Mới nhất</option>
+          <option value="year">📅 Năm</option>
+          <option value="title">🔤 Tên</option>
+          <option value="rating">⭐ Đánh giá</option>
+        </select>
+      </div>
+      <div id="movieList"></div>
+    </section>
+
+    <!-- Add -->
+    <section class="view" id="view-add">
+      <div class="card add-card">
+        <div class="card-head"><h2 id="addTitle">➕ Thêm phim</h2></div>
+        <form id="movieForm" class="movie-form">
+          <label>Tên phim
+            <input id="fTitle" type="text" placeholder="Ví dụ: Inception" required maxlength="120">
+          </label>
+          <div class="form-row">
+            <label>Năm
+              <input id="fYear" type="number" min="1888" max="2100" placeholder="2026">
+            </label>
+            <label>Thể loại
+              <select id="fGenre"></select>
+            </label>
+          </div>
+          <label>Trạng thái
+            <select id="fStatus">
+              <option value="want">🎯 Cần xem</option>
+              <option value="watching">🍿 Đang xem</option>
+              <option value="watched">✅ Đã xem</option>
+              <option value="dropped">❌ Bỏ</option>
+            </select>
+          </label>
+          <label>Đánh giá (0–5)
+            <div class="star-input" id="starInput">
+              <button type="button" data-star="1">★</button>
+              <button type="button" data-star="2">★</button>
+              <button type="button" data-star="3">★</button>
+              <button type="button" data-star="4">★</button>
+              <button type="button" data-star="5">★</button>
+            </div>
+          </label>
+          <label>Ghi chú
+            <textarea id="fNotes" rows="2" maxlength="300" placeholder="Nhận xét, cảm xúc..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Lưu phim</button>
+            <button type="button" class="btn-ghost" id="btnCancelEdit" style="display:none">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">WatchList · Theo dõi phim cá nhân — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
